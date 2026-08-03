@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/keepdevops/cofiswarm-mode-cascade/internal/xdgpath"
 	"context"
 	"flag"
 	"log"
@@ -26,7 +27,7 @@ func main() {
 		if v := os.Getenv("COFISWARM_MODE_CONFIG"); v != "" {
 			*cfg = v
 		} else {
-			*cfg = "/etc/cofiswarm/mode-" + modeName + "/mode-" + modeName + ".yaml"
+			*cfg = xdgpath.Config("mode-"+modeName, "mode-"+modeName+".yaml")
 		}
 	}
 	srv, err := mode.NewServer("mode-"+modeName, *cfg)
